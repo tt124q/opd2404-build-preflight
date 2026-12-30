@@ -1,0 +1,21 @@
+{
+  "name": "OPD2404 free read-only preflight",
+  "on": {
+    "workflow_dispatch": {}
+  },
+  "permissions": {},
+  "jobs": {
+    "inspect": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 3,
+      "steps": [
+        {
+          "name": "Inspect hosted runner without project files",
+          "shell": "bash",
+          "run": "set -euo pipefail\necho OPD2404_FREE_PREFLIGHT_ONLY\necho No_checkout_install_build_artifact_upload_or_cache\ndate -u\nuname -srm\ngetconf GNU_LIBC_VERSION\ngetconf _NPROCESSORS_ONLN\nfree -b\ndf -B1 --output=source,size,avail,pcent,target /\nif [ -d /mnt ]; then df -B1 --output=source,size,avail,pcent,target /mnt; fi\nfor tool in python3 git cc c++ clang clang-21 clang++-21 cmake ninja ld.lld make bison flex; do\n  if command -v \"$tool\" >/dev/null 2>&1; then command -v \"$tool\"; else echo \"MISSING: $tool\"; fi\ndone\necho PREFLIGHT_ONLY_NOT_A_COMPLETE_KERNEL_BUILD"
+        }
+      ]
+    }
+  }
+}
+
